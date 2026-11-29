@@ -2,14 +2,14 @@ import { Capacitor } from '@capacitor/core'
 import { AdMob, RewardAdPluginEvents } from '@capacitor-community/admob'
 import type { AdUseCase } from './ads'
 
-// Production AdMob Rewarded Ad Unit IDs (com.sykland.junkgeartower)
+// Production AdMob Rewarded Ad Unit IDs (com.sykland.junkgeartower / ca-app-pub-6410281118825145~1081401852)
 const REWARDED_AD_UNIT_IDS: Record<AdUseCase, string> = {
-  fastSpeed: import.meta.env.VITE_ADMOB_FAST_SPEED_ID || 'ca-app-pub-6410281118825145/2005389411',
-  revive: import.meta.env.VITE_ADMOB_REVIVE_ID || 'ca-app-pub-6410281118825145/5234565288',
-  autoEnter: import.meta.env.VITE_ADMOB_AUTO_ENTER_ID || 'ca-app-pub-6410281118825145/5124404555',
-  extraDice: import.meta.env.VITE_ADMOB_EXTRA_DICE_ID || 'ca-app-pub-6410281118825145/5234565288',
-  shopRefresh: import.meta.env.VITE_ADMOB_SHOP_REFRESH_ID || 'ca-app-pub-6410281118825145/5124404555',
-  shopGold: import.meta.env.VITE_ADMOB_SHOP_GOLD_ID || 'ca-app-pub-6410281118825145/2005389411',
+  fastSpeed: import.meta.env.VITE_ADMOB_FAST_SPEED_ID || 'ca-app-pub-6410281118825145/2875441629',
+  revive: import.meta.env.VITE_ADMOB_REVIVE_ID || 'ca-app-pub-6410281118825145/9595607697',
+  autoEnter: import.meta.env.VITE_ADMOB_AUTO_ENTER_ID || 'ca-app-pub-6410281118825145/5297590836',
+  extraDice: import.meta.env.VITE_ADMOB_EXTRA_DICE_ID || 'ca-app-pub-6410281118825145/9595607697',
+  shopRefresh: import.meta.env.VITE_ADMOB_SHOP_REFRESH_ID || 'ca-app-pub-6410281118825145/5297590836',
+  shopGold: import.meta.env.VITE_ADMOB_SHOP_GOLD_ID || 'ca-app-pub-6410281118825145/2875441629',
 }
 
 let initialized = false
