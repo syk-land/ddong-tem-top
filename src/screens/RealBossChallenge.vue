@@ -82,7 +82,7 @@ function start() {
             :alt="game.characterName(weak.avatarKey)"
             loading="lazy"
             decoding="async"
-            class="absolute inset-0 w-full h-full object-cover"
+            class="absolute inset-0 w-full h-full object-cover object-top"
             @error="(e) => ((e.target as HTMLImageElement).style.display = 'none')"
           />
           <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-bg-secondary/50 to-transparent pointer-events-none" />

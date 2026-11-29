@@ -252,12 +252,12 @@ const floorAccent = computed(() => {
         :style="{ backgroundImage: `url(${bgUrl})` }"
       />
 
-      <!-- NPC/콘텐츠 이미지 — 카드 전체 가득 -->
+      <!-- NPC/콘텐츠 이미지 — 비율 유지 카드 프레임 -->
       <img
         v-if="floorImage"
         :src="floorImage"
         :alt="floorLabel"
-        class="absolute inset-0 w-full h-full object-cover"
+        class="relative z-10 mx-auto my-1 max-h-40 w-auto rounded-lg border border-amber-400/50 shadow-xl object-contain pixelated"
         @error="(e) => ((e.target as HTMLImageElement).style.display = 'none')"
       />
 
@@ -332,7 +332,7 @@ const floorAccent = computed(() => {
           <img
             :src="playerImageUrl(game.runAvatar)"
             :alt="game.characterName(game.runAvatar)"
-            class="absolute inset-0 w-full h-full object-cover"
+            class="absolute inset-0 w-full h-full object-cover object-top"
             @error="(e) => ((e.target as HTMLImageElement).style.display = 'none')"
           />
           <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-bg-secondary/50 to-transparent pointer-events-none" />

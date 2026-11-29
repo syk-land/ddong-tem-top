@@ -40,7 +40,7 @@ function confirm() {
           v-if="rankIconUrl(pending.rank)"
           :src="rankIconUrl(pending.rank)!"
           :alt="pending.rank"
-          class="mx-auto h-24 w-auto drop-shadow-[0_0_12px_rgba(251,191,36,0.5)]"
+          class="mx-auto h-24 w-auto pixelated drop-shadow-[0_0_12px_rgba(251,191,36,0.5)]"
         />
         <div :class="[rankColorClass[pending.rank], 'text-6xl font-bold tracking-wider leading-none']">{{ pending.rank }}</div>
         <div class="text-xs text-gray-400">{{ t('victory.score', '점수') }} <span class="text-gray-200 font-mono font-bold">{{ pending.score }} / 32</span></div>

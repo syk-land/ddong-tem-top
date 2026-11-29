@@ -184,20 +184,17 @@ void bgUrl  // 추후 배경 활용 여지
 
 <template>
   <section class="flex-1 flex flex-col px-2 py-2 sm:px-3 sm:py-3 gap-2 sm:gap-3 max-w-4xl mx-auto w-full">
-    <!-- ── 헤더 — 황금고블린 이미지가 카드 가득 + 텍스트 오버레이 ── -->
-    <div class="relative rounded-lg border border-amber-400/50 backdrop-blur-sm overflow-hidden shadow-[0_0_18px_rgba(251,191,36,0.18)] min-h-24">
-      <img
-        :src="shopIconUrl()"
-        :alt="t('shop.shopkeeperAlt', '황금고블린')"
-        class="absolute inset-0 w-full h-full object-cover"
-      />
-      <!-- 다크 그라데이션 -->
-      <div class="absolute inset-0 bg-gradient-to-r from-bg-secondary/85 via-bg-secondary/20 to-bg-secondary/85"></div>
-      <!-- 콘텐츠 -->
-      <div class="relative flex items-center gap-2.5 px-3 py-2 min-h-24">
+    <!-- ── 헤더 — 황금고블린 초상화 프레임 + 상점 정보 ── -->
+    <div class="relative rounded-lg border border-amber-400/50 bg-gradient-to-r from-amber-950/70 via-bg-secondary/90 to-amber-950/60 backdrop-blur-sm overflow-hidden shadow-[0_0_18px_rgba(251,191,36,0.18)]">
+      <div class="relative flex items-center gap-3 px-3 py-2.5">
+        <img
+          :src="shopIconUrl()"
+          :alt="t('shop.shopkeeperAlt', '황금고블린')"
+          class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-lg border-2 border-amber-400/60 bg-amber-950/60 object-contain p-0.5 shadow-md pixelated"
+        />
         <div class="flex-1 min-w-0">
           <div class="text-base font-bold text-amber-300 truncate drop-shadow">{{ t('shop.title', '황금고블린 상점') }}</div>
-          <div class="text-xs text-amber-100/80 drop-shadow">
+          <div class="text-xs text-amber-100/80 drop-shadow mt-0.5">
             {{ t('shop.refreshLabel', '새로고침') }}
             <span class="font-mono tabular-nums text-amber-50">{{ refresh.charges }}</span>
             <span class="text-amber-100/40"> / {{ refresh.cap }}</span>

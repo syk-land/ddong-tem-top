@@ -5,6 +5,7 @@ import type { SpecialEventKey } from '@/core/events'
 // GameMonetize(서브디렉토리 호스팅) 호환 위해 모든 정적 자산 URL 은
 // 절대(/images) 가 아닌 ${A}/images 로 prefix.
 const A = import.meta.env.BASE_URL.replace(/\/$/, '')
+const ASSET_VER = '?v=5'
 
 // =========================================================
 // 챕터 테마별 배경 (모바일 / wide 분기)
@@ -37,12 +38,12 @@ export function isWideViewport(): boolean {
 export function themeBgUrl(theme: ChapterTheme, wide?: boolean): string {
   const w = wide ?? isWideViewport()
   const f = THEME_FILE[theme]
-  return `${A}/images/BACKGROUND/${f}${w ? '_wide' : ''}.webp`
+  return `${A}/images/BACKGROUND/${f}${w ? '_wide' : ''}.webp${ASSET_VER}`
 }
 
 /** 기본 메뉴/타이틀 배경 */
 export function defaultBgUrl(): string {
-  return `${A}/images/BACKGROUND/main_bg.webp`
+  return `${A}/images/BACKGROUND/main_bg.webp${ASSET_VER}`
 }
 
 // =========================================================
@@ -53,7 +54,7 @@ export type RankKey = typeof RANK_KEYS[number]
 
 export function rankIconUrl(rank: string): string | null {
   if ((RANK_KEYS as readonly string[]).includes(rank)) {
-    return `${A}/images/UI/${rank}_grade.webp`
+    return `${A}/images/UI/${rank}_grade.webp${ASSET_VER}`
   }
   return null
 }
@@ -105,11 +106,11 @@ const NPC_FILE: Record<SpecialEventKey, string> = {
 }
 
 export function npcIconUrl(key: SpecialEventKey): string {
-  return `${A}/images/NPC/${NPC_FILE[key]}.webp`
+  return `${A}/images/NPC/${NPC_FILE[key]}.webp${ASSET_VER}`
 }
 
 export function shopIconUrl(): string {
-  return `${A}/images/NPC/shop.webp`
+  return `${A}/images/NPC/shop.webp${ASSET_VER}`
 }
 
 // 게임 메인 일러스트 (최초 실행 화면)
@@ -231,7 +232,7 @@ const SKILL_FILE: Record<string, string> = {
 
 export function skillIconUrl(skillKey: string): string {
   const f = SKILL_FILE[skillKey]
-  if (!f) return `${A}/images/SKILL/skillattack.webp`
+  if (!f) return `${A}/images/SKILL/skillattack.webp${ASSET_VER}`
   return `${A}/images/SKILL/${f}.webp`
 }
 
@@ -369,7 +370,7 @@ export function monsterImageUrl(name: string): string {
   for (const [key, file] of Object.entries(MONSTER_FILE_MAP)) {
     if (name.includes(key)) return `${A}/images/MONSTER/${file}.webp`
   }
-  return `${A}/images/MONSTER/monster.webp`
+  return `${A}/images/MONSTER/monster.webp${ASSET_VER}`
 }
 
 // =========================================================

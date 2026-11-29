@@ -2,7 +2,7 @@
 import { computed, defineAsyncComponent, onMounted, ref } from 'vue'
 import { useGameStore } from '@/stores/game'
 import { useAuthStore } from '@/stores/auth'
-import { mainImageUrl, playerImageUrl } from '@/ui/images'
+import { mainImageUrl, playerBustUrl } from '@/ui/images'
 import { loadRun } from '@/core/meta'
 import {
   detectInAppBrowser,
@@ -359,7 +359,7 @@ async function resetMeta() {
             :alt="slot.label"
             loading="lazy"
             decoding="async"
-            class="w-full h-full object-cover"
+            class="w-full h-full object-contain p-1 pb-4"
             @error="(e) => ((e.target as HTMLImageElement).style.display = 'none')"
           />
           <span
@@ -422,10 +422,10 @@ async function resetMeta() {
         <div class="flex items-center gap-3">
           <img
             v-if="savedAvatarKey"
-            :src="playerImageUrl(savedAvatarKey)"
+            :src="playerBustUrl(savedAvatarKey)"
             :alt="game.characterName(savedAvatarKey)"
             decoding="async"
-            class="w-14 h-14 rounded-full object-cover border-2 border-emerald-400/60 shrink-0"
+            class="w-14 h-14 rounded-full object-cover object-top border-2 border-emerald-400/60 shrink-0"
             @error="(e) => ((e.target as HTMLImageElement).style.display = 'none')"
           />
           <div class="flex-1 min-w-0">
