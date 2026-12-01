@@ -16,9 +16,9 @@ export const IS_APPS_IN_TOSS: boolean = (() => {
 // 앱인토스 콘솔(수익화 > 인앱 광고)에서 발급받은 실제 adGroupId 로 교체 가능
 // 기본값은 토스 공식 테스트용 광고 그룹 ID
 const TOSS_AD_GROUP_REWARDED: string =
-  (import.meta.env.VITE_TOSS_AD_REWARDED as string | undefined) || 'ait-ad-test-rewarded-id'
+  (import.meta.env.VITE_TOSS_AD_REWARDED as string | undefined) || ''
 const TOSS_AD_GROUP_INTERSTITIAL: string =
-  (import.meta.env.VITE_TOSS_AD_INTERSTITIAL as string | undefined) || 'ait-ad-test-interstitial-id'
+  (import.meta.env.VITE_TOSS_AD_INTERSTITIAL as string | undefined) || ''
 
 let cachedUserHash: string | null = null
 let rewardedLoaded = false
@@ -69,12 +69,13 @@ function loadTossAd(adGroupId: string): Promise<boolean> {
 
 export function preloadTossAds(): void {
   if (!IS_APPS_IN_TOSS) return
-  void loadTossAd(TOSS_AD_GROUP_REWARDED).then((ok) => { rewardedLoaded = ok })
-  void loadTossAd(TOSS_AD_GROUP_INTERSTITIAL).then((ok) => { interstitialLoaded = ok })
+  if (!TOSS_AD_GROUP_REWARDED && !TOSS_AD_GROUP_INTERSTITIAL) return
+  if (TOSS_AD_GROUP_REWARDED) void loadTossAd(TOSS_AD_GROUP_REWARDED).then((ok) => { rewardedLoaded = ok })
+  if (TOSS_AD_GROUP_INTERSTITIAL) void loadTossAd(TOSS_AD_GROUP_INTERSTITIAL).then((ok) => { interstitialLoaded = ok })
 }
 
 export async function showTossRewardedAd(): Promise<boolean> {
-  if (!IS_APPS_IN_TOSS) return true
+  if (!IS_APPS_IN_TOSS || !TOSS_AD_GROUP_REWARDED) return true
   if (typeof GoogleAdMob?.showAppsInTossAdMob?.isSupported === 'function' && !GoogleAdMob.showAppsInTossAdMob.isSupported()) {
     return true
   }
@@ -119,7 +120,7 @@ export async function showTossRewardedAd(): Promise<boolean> {
 }
 
 export function showTossInterstitialAd(): void {
-  if (!IS_APPS_IN_TOSS) return
+  if (!IS_APPS_IN_TOSS || !TOSS_AD_GROUP_INTERSTITIAL) return
   if (typeof GoogleAdMob?.showAppsInTossAdMob?.isSupported === 'function' && !GoogleAdMob.showAppsInTossAdMob.isSupported()) {
     return
   }
