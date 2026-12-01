@@ -78,7 +78,7 @@
           s.id = 'gamemonetize-sdk'
           s.src = 'https://api.gamemonetize.com/sdk.js'
         } else {
-          if ('serviceWorker' in navigator && window.self === window.top && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
+          if ('serviceWorker' in navigator && window.self === window.top && !/apps-in-toss|tossmini|toss\.im/i.test(host) && !/TossApp/i.test(navigator.userAgent || '') && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
             window.addEventListener('load', function () {
               navigator.serviceWorker.register('./sw.js').catch(function () {})
             })

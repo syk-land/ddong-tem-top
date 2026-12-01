@@ -44,7 +44,8 @@ declare global {
   }
 }
 
-import { IS_PORTAL_EMBED } from './platform'
+import { IS_PORTAL_EMBED, IS_APPS_IN_TOSS } from './platform'
+import { showTossRewardedAd, showTossInterstitialAd } from './appsInToss'
 import { isNativeAdMobAvailable, showNativeRewardedAd } from './admob'
 
 // ─── 임시 우회 (GameMonetize 활성화 전) ─────────────────────
@@ -100,6 +101,7 @@ function callShowAd(type?: string): void {
 // 코드에선 분기만 가능 (광고 단위 ID 를 직접 넘기지 않는다).
 export async function showRewardedAd(useCase: AdUseCase): Promise<boolean> {
   if (BYPASS_ADS) return true
+  if (IS_APPS_IN_TOSS) return showTossRewardedAd()
   if (isNativeAdMobAvailable()) {
     return showNativeRewardedAd(useCase)
   }
@@ -234,6 +236,10 @@ export async function showRewardedAd(useCase: AdUseCase): Promise<boolean> {
 // 인터스티셜 광고 — 프리롤/스테이지 간 노출용. rewarded 와 달리 결과 판정 없음 (표시 자체가 목적).
 export function showInterstitial(): void {
   if (BYPASS_ADS) return
+  if (IS_APPS_IN_TOSS) {
+    showTossInterstitialAd()
+    return
+  }
   if (isNativeAdMobAvailable()) return
   const cg = (window as unknown as {
     __cgSdkReady?: boolean
