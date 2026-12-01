@@ -19,14 +19,24 @@ export function getTossUserHash(): string | null {
   return cachedUserHash
 }
 
+function applySafeAreaInsets(insets: { top?: number; bottom?: number; left?: number; right?: number } | null | undefined) {
+  if (!insets || typeof document === 'undefined') return
+  const root = document.documentElement
+  if (typeof insets.top === 'number') root.style.setProperty('--ait-safe-top', `${insets.top}px`)
+  if (typeof insets.bottom === 'number') root.style.setProperty('--ait-safe-bottom', `${insets.bottom}px`)
+  if (typeof insets.left === 'number') root.style.setProperty('--ait-safe-left', `${insets.left}px`)
+  if (typeof insets.right === 'number') root.style.setProperty('--ait-safe-right', `${insets.right}px`)
+}
+
 export async function initAppsInToss(): Promise<void> {
   if (typeof window === 'undefined' || !IS_APPS_IN_TOSS) return
+  document.documentElement.classList.add('apps-in-toss')
+  document.documentElement.lang = 'ko'
   try {
-    const insets = SafeArea.get()
-    if (insets) {
-      const root = document.documentElement
-      if (typeof insets.top === 'number') root.style.setProperty('--ait-safe-top', `${insets.top}px`)
-      if (typeof insets.bottom === 'number') root.style.setProperty('--ait-safe-bottom', `${insets.bottom}px`)
+    applySafeAreaInsets(SafeArea.get())
+    const sub = (SafeArea as unknown as { subscribe?: (cb: (i: { top: number; bottom: number; left: number; right: number }) => void) => void }).subscribe
+    if (typeof sub === 'function') {
+      sub((next) => applySafeAreaInsets(next))
     }
   } catch {
     // Non-Toss web environment

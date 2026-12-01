@@ -13,11 +13,12 @@
   html,
   body {
     @apply h-full bg-bg-primary text-gray-100 font-sans antialiased;
+    overflow: hidden;
     overscroll-behavior: none;
     touch-action: manipulation;
   }
   body {
-    @apply min-h-screen;
+    @apply h-full;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
   }
@@ -39,6 +40,7 @@
   .portal-shell {
     width: 100%;
     height: 100dvh;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -104,7 +106,7 @@
     padding: 8px 10px;
     border-radius: 4px;
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 1024px) and (min-height: 600px) {
     .side-panel {
       display: flex;
     }
@@ -112,12 +114,18 @@
   #app {
     @apply h-screen flex flex-col;
     height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
     /* 세로 폰 비율 (9:16) 고정 + 브라우저 세로 높이에 맞춤.
        height = 100vh: 브라우저 창 세로에 꽉 (스크롤 없이 한 화면).
        width  = min(100vw, 100vh * 9/16): 비율 유지.
          - 폰 세로 (예: 375×812): 100vh*9/16 = 457 > 100vw 375 → width=100vw, 꽉 채움
          - 데스크탑 (1920×1080): 100vh*9/16 = 608 → width=608, 가운데 정렬 (height=1080)
-         - 폰 가로 회전 (812×375): 100vh*9/16 = 211 → width=211, 좁게 가운데
+         - 폰 가로 회전 (812×375): 아래 landscape 가드에서 최소 폭 확보 + 세로 전환 안내
        양옆 빈 공간은 body 어두운 배경이 자동으로 채운다. */
     width: min(100vw, calc(100vh * 9 / 16));
     width: min(100vw, calc(100dvh * 9 / 16));
@@ -126,6 +134,90 @@
     padding-bottom: env(safe-area-inset-bottom, 0px);
     padding-left: env(safe-area-inset-left, 0px);
     padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  /* 앱인토스(Toss Mini-App) 전용 해상도·Safe Area·상단 네비게이션바 겹침 방지 */
+  html.apps-in-toss {
+    --ait-top-offset: calc(max(var(--ait-safe-top, 0px), env(safe-area-inset-top, 0px)) + 48px);
+    --ait-bottom-offset: max(var(--ait-safe-bottom, 0px), env(safe-area-inset-bottom, 0px));
+    --ait-left-offset: max(var(--ait-safe-left, 0px), env(safe-area-inset-left, 0px));
+    --ait-right-offset: max(var(--ait-safe-right, 0px), env(safe-area-inset-right, 0px));
+  }
+  html.apps-in-toss .portal-shell {
+    width: 100vw;
+    height: 100dvh;
+    gap: 0;
+  }
+  html.apps-in-toss .side-panel {
+    display: none !important;
+  }
+  html.apps-in-toss #app {
+    width: 100% !important;
+    max-width: 100vw;
+    height: 100dvh;
+    padding-top: var(--ait-top-offset);
+    padding-bottom: var(--ait-bottom-offset);
+    padding-left: var(--ait-left-offset);
+    padding-right: var(--ait-right-offset);
+  }
+  html.apps-in-toss [data-tutorial-target="speed-control"] {
+    top: calc(var(--ait-top-offset) + 4px) !important;
+    left: calc(var(--ait-left-offset) + 6px) !important;
+  }
+  html.apps-in-toss [data-ait-version-badge] {
+    top: calc(var(--ait-top-offset) + 4px) !important;
+    right: calc(var(--ait-right-offset) + 8px) !important;
+  }
+
+  /* 모바일 가로 회전 시 210px로 찌그러지는 현상 방어 + 세로 모드 권장 안내 */
+  .rotate-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(10, 14, 26, 0.94);
+    color: #e2e8f0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+  .rotate-overlay.dismissed {
+    display: none !important;
+  }
+  .rotate-overlay-title {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fbbf24;
+  }
+  .rotate-overlay-desc {
+    font-size: 13px;
+    color: #cbd5e1;
+    max-width: 320px;
+    line-height: 1.45;
+  }
+  .rotate-overlay-btn {
+    margin-top: 4px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    background: rgba(251, 191, 36, 0.16);
+    color: #fbbf24;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  @media (max-height: 520px) and (orientation: landscape) {
+    #app {
+      width: min(100vw, 430px);
+      overflow-y: auto;
+    }
+    .rotate-overlay {
+      display: flex;
+    }
   }
 }
 

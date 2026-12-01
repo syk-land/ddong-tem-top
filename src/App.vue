@@ -282,7 +282,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <main class="flex-1 flex flex-col" :class="{ 'pt-8': !showSplash }">
+  <main class="flex-1 shrink-0 flex flex-col" :class="{ 'pt-8': !showSplash }">
     <MainMenu v-if="currentScreen === 'menu'" />
     <CharacterCreation v-else-if="currentScreen === 'create'" />
     <Dungeon v-else-if="currentScreen === 'dungeon'" />
@@ -312,6 +312,7 @@ onUnmounted(() => {
     <!-- 우상단 버전 배지 — 스플래시 외 모든 화면 (SpeedControl 은 좌상단). 클릭 막힘 X -->
     <div
       v-if="!showSplash"
+      data-ait-version-badge
       class="fixed top-1 right-2 z-[100] text-[10px] sm:text-xs font-mono text-gray-400/70 select-none pointer-events-none tabular-nums"
       aria-hidden="true"
     >

@@ -14,6 +14,7 @@
 
 import { ref, computed } from 'vue'
 import { en } from '@/i18n/en'
+import { IS_APPS_IN_TOSS } from '@/lib/appsInToss'
 
 const STORAGE_KEY = 'climetop:lang:v1'
 export type Lang = 'ko' | 'en'
@@ -23,8 +24,8 @@ function loadLang(): Lang {
     const v = localStorage.getItem(STORAGE_KEY)
     if (v === 'en' || v === 'ko') return v
   } catch { /* localStorage 차단 환경 */ }
-  // 기본값 영어 — GameMonetize 검수 요구사항 (모든 in-game 텍스트 기본 언어 영어)
-  return 'en'
+  // 앱인토스 환경은 한국 유저 주력이므로 기본값 한국어, 그 외 해외 포털(GameMonetize 등)은 영어 기본
+  return IS_APPS_IN_TOSS ? 'ko' : 'en'
 }
 
 const _lang = ref<Lang>(loadLang())
