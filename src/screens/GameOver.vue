@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, nextTick } from 'vue'
+import { submitTossLeaderboard } from '@/lib/appsInToss'
 import { useGameStore } from '@/stores/game'
 import { defaultBgUrl } from '@/ui/images'
 import { logColorClass, logPrefix } from '@/ui/colors'
@@ -16,6 +17,8 @@ const logEl = ref<HTMLElement | null>(null)
 
 onMounted(async () => {
   game.resetSavedRunFlag()
+  const ch = game.currentChapterState; const reachedFloor = ch ? (ch.chapter - 1) * 10 + ch.currentFloor + 1 : 1; const floorScore = reachedFloor * 10 + (game.meta.clearCount ?? 0) * 1000
+  void submitTossLeaderboard(floorScore)
   // 로그를 마지막 줄로 자동 스크롤 — 사망 결정타가 가장 잘 보이도록
   await nextTick()
   if (logEl.value) logEl.value.scrollTop = logEl.value.scrollHeight

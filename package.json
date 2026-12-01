@@ -1,7 +1,7 @@
 {
   "name": "climetop",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.2.2",
   "type": "module",
   "description": "이번 판은 똥템으로 탑을 오르겠습니다 — 100층 로그라이크 탑 등정 RPG (Firebase Hosting)",
   "scripts": {
@@ -14,6 +14,7 @@
     "sim": "npx tsx src/core/__sim__/runChapter.ts"
   },
   "dependencies": {
+    "@apps-in-toss/web-framework": "^3.12.0",
     "@capacitor-community/admob": "^8.4.2",
     "@capacitor/core": "^8.6.3",
     "firebase": "^11.10.0",

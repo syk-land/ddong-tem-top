@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
+import { submitTossLeaderboard } from '@/lib/appsInToss'
 import { useGameStore } from '@/stores/game'
 import { rankColorClass } from '@/ui/colors'
 import { rankIconUrl, defaultBgUrl } from '@/ui/images'
@@ -10,6 +11,10 @@ const bgUrl = defaultBgUrl()
 const game = useGameStore()
 const { t } = useI18n()
 const pending = computed(() => game.pendingClear)
+onMounted(() => {
+  const ch = game.currentChapterState; const reachedFloor = ch ? (ch.chapter - 1) * 10 + ch.currentFloor + 1 : 100; const clearScore = reachedFloor * 10 + Math.max(0, 32 - (pending.value?.score ?? 32)) * 10 + (game.meta.clearCount ?? 0) * 1000
+  void submitTossLeaderboard(clearScore)
+})
 const riftProgress = computed(() => getRealBossProgress(game.meta))
 
 function confirm() {

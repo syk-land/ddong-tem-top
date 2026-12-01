@@ -1,3 +1,6 @@
+import { IS_APPS_IN_TOSS } from './appsInToss'
+export { IS_APPS_IN_TOSS }
+
 // 개발 서버 (vite dev) 일 때만 true. `npm run build` 로 만든 production 번들에선 false.
 //
 // import.meta.env.DEV 는 Vite 가 빌드 시 boolean 상수로 인라인하므로,
@@ -14,6 +17,7 @@ export const IS_DEV_SERVER: boolean = import.meta.env.DEV
  * 외부 링크/창 닫기 유도를 숨기고 로컬 저장만 사용한다.
  */
 export const IS_PORTAL_EMBED: boolean = (() => {
+  if (IS_APPS_IN_TOSS) return true
   if (typeof window === 'undefined') return false
   try {
     if (window.self !== window.top) return true
